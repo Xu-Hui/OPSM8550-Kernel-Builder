@@ -41,7 +41,7 @@
     "ksu_next_susfs": {
       "repo": "https://github.com/pershoot/KernelSU-Next.git",
       "ref": "dev-susfs",
-      "commit": "980cce072b9f62406de0779b30b9632e8e0fcd25"
+      "commit": "ceae9f88365e3e9dd6f9089cc6d437c0360b92d3"
     },
     "ksu_next_zeromount": {
       "repo": "https://github.com/pershoot/KernelSU-Next.git",
