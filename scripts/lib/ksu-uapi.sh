@@ -36,11 +36,11 @@ apply_ksu_uapi_backports() {
        [[ "$ENABLE_SUSFS" == 1 || "$ENABLE_KPM" == 1 ]]; then
     uapi_header="$repo_dir/uapi/supercall.h"
     [[ -f "$uapi_header" ]] || uapi_header="$repo_dir/kernel/include/uapi/supercall.h"
-    if ! grep -Eq '^#define KERNEL_SU_UAPI_VERSION 6$|KERNEL_SU_UAPI_VERSION = 6;' "$uapi_header"; then
-      echo "::error::$KSU_TYPE does not expose the expected native manager UAPI 6."
+    if ! grep -Eq '^#define KERNEL_SU_UAPI_VERSION 6$|KERNEL_SU_UAPI_VERSION = 7;' "$uapi_header"; then
+      echo "::error::$KSU_TYPE does not expose the expected native manager UAPI 7."
       return 1
     fi
-    KSU_UAPI_VERSION=6
+    KSU_UAPI_VERSION=7
     KSU_UAPI_PATCH_SHA256=""
     export KSU_UAPI_VERSION KSU_UAPI_PATCH_SHA256
     if [[ -n "${GITHUB_ENV:-}" ]]; then
